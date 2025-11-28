@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Records</title>
+</head>
+<body>
+    <h1>Student Records</h1>
+    <a href="{% url 'add_student' %}">Add New Student</a>
+
+    <table border="1" cellpadding="10">
+        <tr>
+            <th>Name</th>
+            <th>Roll Number</th>
+            <th>Subject</th>
+            <th>Course</th>
+            <th>Practical (40)</th>
+            <th>Online (60)</th>
+            <th>Total</th>
+            <th>Staff</th>
+            <th>Actions</th>
+        </tr>
+
+        {% for student in students %}
+        <tr>
+            <td>{{ student.name }}</td>
+            <td>{{ student.roll_number }}</td>
+            <td>{{ student.department }}</td>
+            <td>{{ student.course }}</td>
+            <td>{{ student.practical_mark }}</td>
+            <td>{{ student.online_exam_mark }}</td>
+            <td>{{ student.total_mark }}</td>
+            <td>{{ student.staff_name }}</td>
+            <td>
+                <a href="{% url 'update_student' student.id %}">Edit</a> |
+                <a href="{% url 'delete_student' student.id %}">Delete</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>
